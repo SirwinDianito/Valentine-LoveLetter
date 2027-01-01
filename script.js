@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const heartScene = document.getElementById("heartScene");
   const roseScene = document.getElementById("roseScene");
 
+  const envelope = document.getElementById("envelope");
   const letterText = document.getElementById("letterText");
   const closingMessage = document.getElementById("closingMessage");
 
@@ -20,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let particleInterval = null;
   let petalInterval = null;
 
-  // Initial state: no animation and no music.
+  // Initial state
   music.pause();
   music.currentTime = 0;
 
@@ -43,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.classList.add("active");
   }
 
-  // Floating hearts and sparkles.
+  // FLOATING HEARTS AND SPARKLES
+
   function createParticle() {
     const particle = document.createElement("span");
 
@@ -65,7 +67,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 12000);
   }
 
-  // Falling flowers.
+  // FALLING FLOWERS
+
   function createPetal() {
     const petal = document.createElement("span");
 
@@ -108,7 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
     petals.innerHTML = "";
   }
 
-  // Letter typing animation.
+  // LETTER TYPING
+
   async function typeLetter() {
     const message = letterText.dataset.message;
 
@@ -118,6 +122,15 @@ document.addEventListener("DOMContentLoaded", () => {
       letterText.textContent += character;
       await wait(0.065);
     }
+  }
+
+  // RESET ENVELOPE FOR REPLAY
+
+  function resetEnvelope() {
+    envelope.classList.remove(
+      "letter-rising",
+      "letter-front"
+    );
   }
 
   function resetScenes() {
@@ -133,7 +146,11 @@ document.addEventListener("DOMContentLoaded", () => {
     closingMessage.classList.remove("show");
 
     letterText.textContent = "";
+
+    resetEnvelope();
   }
+
+  // STOP MUSIC AND RESET
 
   function finishAnimation() {
     music.pause();
@@ -151,7 +168,10 @@ document.addEventListener("DOMContentLoaded", () => {
       "💕 Let My Heart Bloom Again 💕";
   }
 
+  // MAIN ANIMATION
+
   async function startAnimation() {
+
     if (animationStarted) return;
 
     animationStarted = true;
@@ -162,34 +182,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
 
-      // Start music from the button click.
+      // START MUSIC AFTER BUTTON CLICK
       music.currentTime = 0;
       await music.play();
 
-      // Hide start screen after music starts.
+      // HIDE START SCREEN
       startScreen.style.display = "none";
 
-      // Start floating effects.
+      // START BACKGROUND EFFECTS
       startBackgroundEffects();
 
+      // =================================
       // SCENE 1: ENVELOPE
-      showScene(envelopeScene);
-      await wait(10);
+      // =================================
 
-      // SCENE 2: LETTER
+      resetEnvelope();
+      showScene(envelopeScene);
+
+      // Wait for the envelope flap to open.
+      await wait(2.9);
+
+      // Begin raising the letter.
+      envelope.classList.add("letter-rising");
+
+      // Let the letter rise slightly behind the pocket.
+      await wait(0.5);
+
+      // Bring the rising letter in front.
+      envelope.classList.add("letter-front");
+
+      // Allow the letter animation to finish.
+      await wait(6.6);
+
+      // =================================
+      // SCENE 2: LOVE LETTER
+      // =================================
+
       showScene(letterScene);
+
       await typeLetter();
+
       await wait(8);
 
+      // =================================
       // SCENE 3: HEART
+      // =================================
+
       showScene(heartScene);
+
       await wait(12);
 
+      // =================================
       // SCENE 4: ROSE
+      // =================================
+
       showScene(roseScene);
+
       await wait(15);
 
+      // =================================
       // FINAL MESSAGE
+      // =================================
+
       [
         envelopeScene,
         letterScene,
@@ -203,7 +257,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       await wait(10);
 
-      // End animation and stop music.
+      // =================================
+      // FINISH
+      // =================================
+
       finishAnimation();
 
     } catch (error) {
@@ -226,6 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // START BUTTON
   musicButton.addEventListener("click", startAnimation);
 
 });
