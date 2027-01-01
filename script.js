@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
   const music = document.getElementById("valentineMusic");
   const musicButton = document.getElementById("musicButton");
   const startScreen = document.getElementById("startScreen");
@@ -19,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let particleInterval = null;
   let petalInterval = null;
 
-  // Keep the animation and music stopped on page load.
+  // Initial state: no animation and no music.
   music.pause();
   music.currentTime = 0;
 
@@ -42,21 +43,29 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.classList.add("active");
   }
 
+  // Floating hearts and sparkles.
   function createParticle() {
     const particle = document.createElement("span");
 
     particle.className = "particle";
-    particle.textContent = Math.random() > 0.5 ? "♥" : "✨";
+    particle.textContent =
+      Math.random() > 0.5 ? "♥" : "✨";
 
     particle.style.left = Math.random() * 100 + "%";
-    particle.style.fontSize = (10 + Math.random() * 18) + "px";
-    particle.style.animationDuration = (5 + Math.random() * 6) + "s";
+    particle.style.fontSize =
+      (10 + Math.random() * 18) + "px";
+
+    particle.style.animationDuration =
+      (5 + Math.random() * 6) + "s";
 
     particles.appendChild(particle);
 
-    setTimeout(() => particle.remove(), 12000);
+    setTimeout(() => {
+      particle.remove();
+    }, 12000);
   }
 
+  // Falling flowers.
   function createPetal() {
     const petal = document.createElement("span");
 
@@ -64,27 +73,42 @@ document.addEventListener("DOMContentLoaded", () => {
     petal.textContent = "🌸";
 
     petal.style.left = Math.random() * 100 + "%";
-    petal.style.fontSize = (12 + Math.random() * 15) + "px";
-    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
+    petal.style.fontSize =
+      (12 + Math.random() * 15) + "px";
+
+    petal.style.animationDuration =
+      (6 + Math.random() * 5) + "s";
 
     petals.appendChild(petal);
 
-    setTimeout(() => petal.remove(), 12000);
+    setTimeout(() => {
+      petal.remove();
+    }, 12000);
   }
 
   function startBackgroundEffects() {
+    stopBackgroundEffects();
+
     particleInterval = setInterval(createParticle, 450);
     petalInterval = setInterval(createPetal, 700);
   }
 
   function stopBackgroundEffects() {
-    clearInterval(particleInterval);
-    clearInterval(petalInterval);
+    if (particleInterval) {
+      clearInterval(particleInterval);
+      particleInterval = null;
+    }
+
+    if (petalInterval) {
+      clearInterval(petalInterval);
+      petalInterval = null;
+    }
 
     particles.innerHTML = "";
     petals.innerHTML = "";
   }
 
+  // Letter typing animation.
   async function typeLetter() {
     const message = letterText.dataset.message;
 
@@ -96,41 +120,56 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function finishAnimation() {
-    music.pause();
-    music.currentTime = 0;
-
-    stopBackgroundEffects();
-
+  function resetScenes() {
     [
       envelopeScene,
       letterScene,
       heartScene,
       roseScene
-    ].forEach(scene => scene.classList.remove("active"));
+    ].forEach(scene => {
+      scene.classList.remove("active");
+    });
+
+    closingMessage.classList.remove("show");
+
+    letterText.textContent = "";
+  }
+
+  function finishAnimation() {
+    music.pause();
+    music.currentTime = 0;
+
+    stopBackgroundEffects();
+    resetScenes();
+
+    startScreen.style.display = "flex";
 
     animationStarted = false;
 
     musicButton.disabled = false;
-    musicButton.textContent = "💕 Let My Heart Bloom Again 💕";
+    musicButton.textContent =
+      "💕 Let My Heart Bloom Again 💕";
   }
 
   async function startAnimation() {
     if (animationStarted) return;
 
     animationStarted = true;
+
     musicButton.disabled = true;
-    musicButton.textContent = "💞 A Little Love Is Coming...";
+    musicButton.textContent =
+      "💞 A Little Love Is Coming...";
 
     try {
-      // Start music only after the user clicks.
+
+      // Start music from the button click.
       music.currentTime = 0;
       await music.play();
 
-      // Hide the start screen.
+      // Hide start screen after music starts.
       startScreen.style.display = "none";
 
-      // Start background effects.
+      // Start floating effects.
       startBackgroundEffects();
 
       // SCENE 1: ENVELOPE
@@ -156,43 +195,37 @@ document.addEventListener("DOMContentLoaded", () => {
         letterScene,
         heartScene,
         roseScene
-      ].forEach(scene => scene.classList.remove("active"));
+      ].forEach(scene => {
+        scene.classList.remove("active");
+      });
 
       closingMessage.classList.add("show");
 
       await wait(10);
 
-      // Animation finished.
-      closingMessage.classList.remove("show");
-
-      startScreen.style.display = "flex";
-
+      // End animation and stop music.
       finishAnimation();
 
     } catch (error) {
+
       console.error("Animation or music error:", error);
 
       music.pause();
       music.currentTime = 0;
 
       stopBackgroundEffects();
+      resetScenes();
 
-      [
-        envelopeScene,
-        letterScene,
-        heartScene,
-        roseScene
-      ].forEach(scene => scene.classList.remove("active"));
-
-      closingMessage.classList.remove("show");
       startScreen.style.display = "flex";
 
       musicButton.disabled = false;
-      musicButton.textContent = "💗 Tap to Try Again 💗";
+      musicButton.textContent =
+        "💗 Tap to Try Again 💗";
 
       animationStarted = false;
     }
   }
 
   musicButton.addEventListener("click", startAnimation);
+
 });
