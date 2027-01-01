@@ -4,16 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160714">
   <title>Make My Heart Bloom ❤️</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
 
   <div class="background-glow"></div>
+  <div id="particles"></div>
+  <div id="petals"></div>
 
-  <!-- START BUTTON -->
+  <!-- START SCREEN -->
   <div class="start-screen" id="startScreen">
     <div class="start-content">
       <div class="start-heart">❤️</div>
@@ -24,73 +26,92 @@
         💗 Make My Heart Bloom 💗
       </button>
 
-      <span class="start-note">Tap to begin our little love story</span>
+      <span class="start-note">
+        Tap to begin our little love story
+      </span>
     </div>
   </div>
-
-  <!-- BACKGROUND PARTICLES -->
-  <div id="particles"></div>
-  <div id="petals"></div>
 
   <!-- SCENE 1: ENVELOPE -->
   <section class="scene" id="envelopeScene">
     <div class="scene-content">
-      <h2 class="scene-heading">A Special Letter For You</h2>
+
+      <h2 class="scene-heading">
+        A Special Letter For You
+      </h2>
 
       <div class="envelope">
         <div class="envelope-back"></div>
+
         <div class="letter-inside">
           <span>With Love ❤️</span>
         </div>
+
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
+
         <div class="envelope-heart">♥</div>
       </div>
 
-      <p class="scene-caption">Something special is waiting inside...</p>
+      <p class="scene-caption">
+        Something special is waiting inside...
+      </p>
+
     </div>
   </section>
 
   <!-- SCENE 2: LOVE LETTER -->
   <section class="scene" id="letterScene">
     <div class="scene-content">
+
       <div class="letter-paper">
         <div class="letter-decoration">💌</div>
 
         <h2>To Someone Special...</h2>
 
         <p id="letterText"
-           data-message="If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Then you would know how special you are to me. You make ordinary moments feel magical, and every little smile of yours makes my world brighter. No matter how many stars shine in the sky, none could ever shine as beautifully as you. ❤️">
+          data-message="If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Then you would know how special you are to me. You make ordinary moments feel magical, and every little smile of yours makes my world brighter. No matter how many stars shine in the sky, none could ever shine as beautifully as you. ❤️">
         </p>
 
-        <div class="letter-signature">Forever with love, ❤️</div>
+        <div class="letter-signature">
+          Forever with love, ❤️
+        </div>
       </div>
+
     </div>
   </section>
 
   <!-- SCENE 3: HEART -->
   <section class="scene" id="heartScene">
     <div class="scene-content">
-      <h2 class="scene-heading">You Have My Heart...</h2>
+
+      <h2 class="scene-heading">
+        You Have My Heart...
+      </h2>
 
       <div class="heart-container">
-        <div class="big-heart">♥</div>
         <div class="heart-glow"></div>
+        <div class="big-heart">♥</div>
       </div>
 
       <p class="scene-caption">
         And it beats a little faster because of you. 💗
       </p>
+
     </div>
   </section>
 
   <!-- SCENE 4: ROSE -->
   <section class="scene" id="roseScene">
     <div class="scene-content">
-      <h2 class="scene-heading">A Rose Just For You</h2>
+
+      <h2 class="scene-heading">
+        A Rose Just For You
+      </h2>
 
       <div class="rose-container">
         <div class="rose">
+
           <div class="rose-flower">
             <span class="petal petal1"></span>
             <span class="petal petal2"></span>
@@ -106,28 +127,36 @@
           <div class="rose-stem"></div>
           <div class="rose-leaf leaf-left"></div>
           <div class="rose-leaf leaf-right"></div>
+
         </div>
       </div>
 
       <p class="scene-caption">
         Just like this rose, my love for you keeps growing. 🌹
       </p>
+
     </div>
   </section>
 
   <!-- FINAL MESSAGE -->
   <div class="final-message" id="closingMessage">
+
     <div class="final-heart">❤️</div>
+
     <h1>You Are My Favorite Person</h1>
+
     <p>
       If I had to choose all over again,<br>
       I would still choose you. Every single time.
     </p>
+
     <h2>Happy Valentine's Day! 💕</h2>
+
     <span>With all my love, always. 🌹</span>
+
   </div>
 
-  <!-- BACKGROUND MUSIC -->
+  <!-- MUSIC -->
   <audio
     id="valentineMusic"
     src="./Valentine-Music.mp3"
