@@ -4,57 +4,90 @@
    WITH BACKGROUND MUSIC
 ========================================= */
 
-// BACKGROUND MUSIC
-const music = new Audio("Valentine-Music.mp3");
+
+/* =========================================
+   1. BACKGROUND MUSIC
+========================================= */
+
+const music = new Audio("./Valentine-Music.mp3");
 
 music.loop = true;
-music.volume = 0.6;
+music.volume = 0.7;
 music.preload = "auto";
 
-// Attempt autoplay
+let musicStarted = false;
+
 async function startMusic() {
-    if (!music.paused) return;
+
+    if (musicStarted || !music.paused) return;
 
     try {
+
         await music.play();
+
+        musicStarted = true;
+
         console.log("Valentine music started!");
+
     } catch (error) {
-        console.log("Autoplay blocked. Waiting for user interaction.");
+
+        console.log(
+            "Autoplay blocked. Waiting for user interaction.",
+            error
+        );
+
     }
 }
 
-// Try autoplay immediately
-startMusic();
+// Attempt autoplay when website loads
+window.addEventListener("load", startMusic);
 
-// Start music on first user interaction if blocked
-document.addEventListener("pointerdown", startMusic, {
-    once: true
+// Start music after visitor interaction
+document.addEventListener("pointerdown", startMusic);
+
+document.addEventListener("keydown", startMusic);
+
+// Detect missing or inaccessible music
+music.addEventListener("error", () => {
+
+    console.error(
+        "Music file not found. Check Valentine-Music.mp3"
+    );
+
 });
 
 
 /* =========================================
-   ELEMENTS
+   2. ELEMENTS
 ========================================= */
 
 const envelopeScene = document.getElementById("envelopeScene");
+
 const letterScene = document.getElementById("letterScene");
+
 const heartScene = document.getElementById("heartScene");
+
 const roseScene = document.getElementById("roseScene");
 
 const envelope = document.querySelector(".envelope");
+
 const paper = document.querySelector(".paper");
+
 const letterText = document.getElementById("letterText");
+
 const heart = document.querySelector(".heart");
+
 const rose = document.querySelector(".rose");
 
 const closingMessage = document.getElementById("closingMessage");
 
 const particles = document.getElementById("particles");
+
 const petals = document.getElementById("petals");
 
 
 /* =========================================
-   HELPER FUNCTIONS
+   3. HELPER FUNCTIONS
 ========================================= */
 
 const sleep = ms =>
@@ -69,7 +102,9 @@ function show(scene) {
         heartScene,
         roseScene
     ].forEach(item => {
+
         item.classList.add("hidden");
+
     });
 
     scene.classList.remove("hidden");
@@ -77,7 +112,7 @@ function show(scene) {
 
 
 /* =========================================
-   BACKGROUND SPARKLES
+   4. BACKGROUND SPARKLES
 ========================================= */
 
 function createSparkles() {
@@ -88,12 +123,16 @@ function createSparkles() {
 
         spark.className = "sparkle";
 
-        spark.style.left = Math.random() * 100 + "%";
-        spark.style.top = Math.random() * 100 + "%";
+        spark.style.left =
+            Math.random() * 100 + "%";
+
+        spark.style.top =
+            Math.random() * 100 + "%";
 
         const size = Math.random() * 3 + 1;
 
         spark.style.width = size + "px";
+
         spark.style.height = size + "px";
 
         spark.style.animationDelay =
@@ -103,12 +142,14 @@ function createSparkles() {
             (Math.random() * 3 + 2) + "s";
 
         particles.appendChild(spark);
+
     }
+
 }
 
 
 /* =========================================
-   FLOATING PARTICLES
+   5. FLOATING PARTICLES
 ========================================= */
 
 function createFloatingParticles() {
@@ -119,45 +160,57 @@ function createFloatingParticles() {
 
         spark.className = "sparkle";
 
-        spark.style.left = Math.random() * 100 + "%";
+        spark.style.left =
+            Math.random() * 100 + "%";
+
         spark.style.top = "100%";
 
         const size = Math.random() * 4 + 1;
 
         spark.style.width = size + "px";
+
         spark.style.height = size + "px";
 
         spark.animate(
+
             [
                 {
                     transform: "translateY(0)",
                     opacity: 0
                 },
+
                 {
                     transform:
                         `translateY(-${window.innerHeight}px)`,
                     opacity: 1
                 },
+
                 {
                     transform:
                         `translateY(-${window.innerHeight}px)`,
                     opacity: 0
                 }
             ],
+
             {
                 duration: 4000 + Math.random() * 5000,
+
                 iterations: Infinity,
+
                 delay: Math.random() * 3000
             }
+
         );
 
         particles.appendChild(spark);
+
     }
+
 }
 
 
 /* =========================================
-   LOVE LETTER TYPING EFFECT
+   6. LOVE LETTER TYPING EFFECT
 ========================================= */
 
 async function typeLetter() {
@@ -179,12 +232,14 @@ I wish to hold.`;
         await sleep(
             character === "\n" ? 500 : 65
         );
+
     }
+
 }
 
 
 /* =========================================
-   FALLING ROSE PETALS
+   7. FALLING ROSE PETALS
 ========================================= */
 
 function startPetals() {
@@ -211,31 +266,36 @@ function startPetals() {
         petals.appendChild(petal);
 
         setTimeout(() => {
+
             petal.remove();
+
         }, 10000);
 
     }, 180);
 
     return interval;
+
 }
 
 
 /* =========================================
-   MAIN ANIMATION SEQUENCE
+   8. MAIN ANIMATION
 ========================================= */
 
 let animationRunning = false;
 
 async function playAnimation() {
 
-    // Prevent multiple animation instances
     if (animationRunning) return;
 
     animationRunning = true;
 
+    let petalInterval = null;
+
     try {
 
-        // RESET ANIMATION
+        // RESET ALL ANIMATIONS
+
         envelope.classList.remove("open");
 
         paper.classList.remove("burning");
@@ -250,7 +310,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           1. ENVELOPE APPEARS
+           SCENE 1: ENVELOPE
         ------------------------- */
 
         show(envelopeScene);
@@ -259,7 +319,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           2. ENVELOPE OPENS
+           SCENE 2: OPEN ENVELOPE
         ------------------------- */
 
         envelope.classList.add("open");
@@ -268,7 +328,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           3. LOVE LETTER APPEARS
+           SCENE 3: LETTER
         ------------------------- */
 
         show(letterScene);
@@ -277,7 +337,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           4. TYPEWRITER EFFECT
+           SCENE 4: TYPING
         ------------------------- */
 
         await typeLetter();
@@ -286,7 +346,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           5. BURNING LETTER
+           SCENE 5: BURNING PAPER
         ------------------------- */
 
         paper.classList.add("burning");
@@ -295,14 +355,13 @@ async function playAnimation() {
 
 
         /* -------------------------
-           6. GLOWING HEART
+           SCENE 6: GLOWING HEART
         ------------------------- */
 
         show(heartScene);
 
         heart.classList.remove("draw-heart");
 
-        // Restart SVG animation
         void heart.offsetWidth;
 
         heart.classList.add("draw-heart");
@@ -311,7 +370,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           7. BLOOMING ROSE
+           SCENE 7: BLOOMING ROSE
         ------------------------- */
 
         show(roseScene);
@@ -322,14 +381,14 @@ async function playAnimation() {
 
 
         /* -------------------------
-           8. FALLING PETALS
+           SCENE 8: FALLING PETALS
         ------------------------- */
 
-        const petalInterval = startPetals();
+        petalInterval = startPetals();
 
 
         /* -------------------------
-           9. ROMANTIC MESSAGE
+           SCENE 9: ROMANTIC MESSAGE
         ------------------------- */
 
         await sleep(4500);
@@ -338,18 +397,16 @@ async function playAnimation() {
 
 
         /* -------------------------
-           10. HOLD ROSE SCENE
+           SCENE 10: HOLD ROSE
         ------------------------- */
 
         await sleep(5000);
-
-        clearInterval(petalInterval);
 
         closingMessage.classList.remove("show-message");
 
 
         /* -------------------------
-           11. RETURN TO ENVELOPE
+           SCENE 11: RETURN
         ------------------------- */
 
         await sleep(1000);
@@ -358,24 +415,54 @@ async function playAnimation() {
 
         await sleep(2500);
 
+    } catch (error) {
+
+        console.error("Animation error:", error);
+
     } finally {
+
+        if (petalInterval !== null) {
+
+            clearInterval(petalInterval);
+
+        }
 
         animationRunning = false;
 
     }
 
-    // Repeat animation automatically
+    // AUTOMATIC ANIMATION LOOP
+
     playAnimation();
+
 }
 
 
 /* =========================================
-   INITIALIZE
+   9. INITIALIZE
 ========================================= */
 
-createSparkles();
+function initializeValentine() {
 
-createFloatingParticles();
+    createSparkles();
 
-// Start animation
-playAnimation();
+    createFloatingParticles();
+
+    playAnimation();
+
+}
+
+// Initialize after HTML loads
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeValentine,
+        { once: true }
+    );
+
+} else {
+
+    initializeValentine();
+
+}
