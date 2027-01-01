@@ -1,485 +1,198 @@
 
-/* =========================================
-   VALENTINE ANIMATION
-   MUSIC + COMPLETE ANIMATION SYSTEM
-========================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const music = document.getElementById("valentineMusic");
+  const musicButton = document.getElementById("musicButton");
+  const startScreen = document.getElementById("startScreen");
 
+  const envelopeScene = document.getElementById("envelopeScene");
+  const letterScene = document.getElementById("letterScene");
+  const heartScene = document.getElementById("heartScene");
+  const roseScene = document.getElementById("roseScene");
 
-/* =========================================
-   1. BACKGROUND MUSIC
-========================================= */
+  const letterText = document.getElementById("letterText");
+  const closingMessage = document.getElementById("closingMessage");
 
-const music = document.getElementById("valentineMusic");
-const musicButton = document.getElementById("musicButton");
+  const particles = document.getElementById("particles");
+  const petals = document.getElementById("petals");
 
-music.loop = true;
-music.volume = 0.7;
+  let animationStarted = false;
+  let particleInterval = null;
+  let petalInterval = null;
 
-let musicPlaying = false;
+  // Keep the animation and music stopped on page load.
+  music.pause();
+  music.currentTime = 0;
 
-async function startMusic() {
+  function wait(seconds) {
+    return new Promise(resolve => {
+      setTimeout(resolve, seconds * 1000);
+    });
+  }
 
-    try {
-
-        await music.play();
-
-        musicPlaying = true;
-
-        musicButton.classList.add("playing");
-
-        console.log("Valentine music is playing!");
-
-    } catch (error) {
-
-        musicPlaying = false;
-
-        console.log(
-            "Music playback blocked or unavailable:",
-            error
-        );
-
-    }
-
-}
-
-// Attempt autoplay
-window.addEventListener("load", () => {
-    startMusic();
-});
-
-// Visitor manually starts music
-musicButton.addEventListener("click", () => {
-    startMusic();
-});
-
-// Update music status
-music.addEventListener("play", () => {
-
-    musicPlaying = true;
-
-    musicButton.classList.add("playing");
-
-});
-
-music.addEventListener("pause", () => {
-
-    musicPlaying = false;
-
-    musicButton.classList.remove("playing");
-
-});
-
-// Detect missing music file
-music.addEventListener("error", () => {
-
-    console.error(
-        "ERROR: Valentine-Music.mp3 could not be loaded."
-    );
-
-    musicButton.textContent = "Music file not found";
-
-});
-
-
-/* =========================================
-   2. ELEMENTS
-========================================= */
-
-const envelopeScene = document.getElementById("envelopeScene");
-const letterScene = document.getElementById("letterScene");
-const heartScene = document.getElementById("heartScene");
-const roseScene = document.getElementById("roseScene");
-
-const envelope = document.querySelector(".envelope");
-const paper = document.querySelector(".paper");
-const letterText = document.getElementById("letterText");
-const heart = document.querySelector(".heart");
-const rose = document.querySelector(".rose");
-
-const closingMessage = document.getElementById("closingMessage");
-
-const particles = document.getElementById("particles");
-const petals = document.getElementById("petals");
-
-
-/* =========================================
-   3. HELPER FUNCTION
-========================================= */
-
-const sleep = ms => {
-    return new Promise(resolve => setTimeout(resolve, ms));
-};
-
-function show(scene) {
-
+  function showScene(scene) {
     [
-        envelopeScene,
-        letterScene,
-        heartScene,
-        roseScene
+      envelopeScene,
+      letterScene,
+      heartScene,
+      roseScene
     ].forEach(item => {
-
-        item.classList.add("hidden");
-
+      item.classList.remove("active");
     });
 
-    scene.classList.remove("hidden");
-}
+    scene.classList.add("active");
+  }
 
+  function createParticle() {
+    const particle = document.createElement("span");
 
-/* =========================================
-   4. BACKGROUND SPARKLES
-========================================= */
+    particle.className = "particle";
+    particle.textContent = Math.random() > 0.5 ? "♥" : "✨";
 
-function createSparkles() {
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.fontSize = (10 + Math.random() * 18) + "px";
+    particle.style.animationDuration = (5 + Math.random() * 6) + "s";
 
-    for (let i = 0; i < 85; i++) {
+    particles.appendChild(particle);
 
-        const spark = document.createElement("span");
+    setTimeout(() => particle.remove(), 12000);
+  }
 
-        spark.className = "sparkle";
+  function createPetal() {
+    const petal = document.createElement("span");
 
-        spark.style.left =
-            Math.random() * 100 + "%";
+    petal.className = "falling-petal";
+    petal.textContent = "🌸";
 
-        spark.style.top =
-            Math.random() * 100 + "%";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
 
-        const size = Math.random() * 3 + 1;
+    petals.appendChild(petal);
 
-        spark.style.width = size + "px";
-        spark.style.height = size + "px";
+    setTimeout(() => petal.remove(), 12000);
+  }
 
-        spark.style.animationDelay =
-            Math.random() * 4 + "s";
+  function startBackgroundEffects() {
+    particleInterval = setInterval(createParticle, 450);
+    petalInterval = setInterval(createPetal, 700);
+  }
 
-        spark.style.animationDuration =
-            (Math.random() * 3 + 2) + "s";
+  function stopBackgroundEffects() {
+    clearInterval(particleInterval);
+    clearInterval(petalInterval);
 
-        particles.appendChild(spark);
+    particles.innerHTML = "";
+    petals.innerHTML = "";
+  }
 
-    }
-
-}
-
-
-/* =========================================
-   5. FLOATING PARTICLES
-========================================= */
-
-function createFloatingParticles() {
-
-    for (let i = 0; i < 30; i++) {
-
-        const spark = document.createElement("span");
-
-        spark.className = "sparkle";
-
-        spark.style.left =
-            Math.random() * 100 + "%";
-
-        spark.style.top = "100%";
-
-        const size = Math.random() * 4 + 1;
-
-        spark.style.width = size + "px";
-        spark.style.height = size + "px";
-
-        spark.animate(
-
-            [
-                {
-                    transform: "translateY(0)",
-                    opacity: 0
-                },
-
-                {
-                    transform:
-                        `translateY(-${window.innerHeight}px)`,
-                    opacity: 1
-                },
-
-                {
-                    transform:
-                        `translateY(-${window.innerHeight}px)`,
-                    opacity: 0
-                }
-            ],
-
-            {
-                duration: 4000 + Math.random() * 5000,
-                iterations: Infinity,
-                delay: Math.random() * 3000
-            }
-
-        );
-
-        particles.appendChild(spark);
-
-    }
-
-}
-
-
-/* =========================================
-   6. LOVE LETTER TYPING EFFECT
-========================================= */
-
-async function typeLetter() {
-
-    const message =
-`I want you to know
-I will never stop loving you.
-
-You are my love,
-my happiness and everything
-I wish to hold.`;
+  async function typeLetter() {
+    const message = letterText.dataset.message;
 
     letterText.textContent = "";
 
     for (const character of message) {
-
-        letterText.textContent += character;
-
-        await sleep(
-            character === "\n" ? 500 : 65
-        );
-
+      letterText.textContent += character;
+      await wait(0.065);
     }
+  }
 
-}
+  function finishAnimation() {
+    music.pause();
+    music.currentTime = 0;
 
+    stopBackgroundEffects();
 
-/* =========================================
-   7. FALLING ROSE PETALS
-========================================= */
+    [
+      envelopeScene,
+      letterScene,
+      heartScene,
+      roseScene
+    ].forEach(scene => scene.classList.remove("active"));
 
-function startPetals() {
+    animationStarted = false;
 
-    const interval = setInterval(() => {
+    musicButton.disabled = false;
+    musicButton.textContent = "💕 Let My Heart Bloom Again 💕";
+  }
 
-        if (roseScene.classList.contains("hidden")) {
-            return;
-        }
+  async function startAnimation() {
+    if (animationStarted) return;
 
-        const petal = document.createElement("div");
-
-        petal.className = "falling-petal";
-
-        petal.style.left =
-            Math.random() * 100 + "%";
-
-        petal.style.animationDuration =
-            (4 + Math.random() * 5) + "s";
-
-        petal.style.width =
-            (8 + Math.random() * 10) + "px";
-
-        petals.appendChild(petal);
-
-        setTimeout(() => {
-
-            petal.remove();
-
-        }, 10000);
-
-    }, 180);
-
-    return interval;
-
-}
-
-
-/* =========================================
-   8. MAIN ANIMATION
-========================================= */
-
-let animationRunning = false;
-
-async function playAnimation() {
-
-    if (animationRunning) return;
-
-    animationRunning = true;
-
-    let petalInterval = null;
+    animationStarted = true;
+    musicButton.disabled = true;
+    musicButton.textContent = "💞 A Little Love Is Coming...";
 
     try {
+      // Start music only after the user clicks.
+      music.currentTime = 0;
+      await music.play();
 
-        // RESET ANIMATION
+      // Hide the start screen.
+      startScreen.style.display = "none";
 
-        envelope.classList.remove("open");
+      // Start background effects.
+      startBackgroundEffects();
 
-        paper.classList.remove("burning");
+      // SCENE 1: ENVELOPE
+      showScene(envelopeScene);
+      await wait(10);
 
-        heart.classList.remove("draw-heart");
+      // SCENE 2: LETTER
+      showScene(letterScene);
+      await typeLetter();
+      await wait(8);
 
-        rose.classList.remove("bloom");
+      // SCENE 3: HEART
+      showScene(heartScene);
+      await wait(12);
 
-        closingMessage.classList.remove("show-message");
+      // SCENE 4: ROSE
+      showScene(roseScene);
+      await wait(15);
 
-        letterText.textContent = "";
+      // FINAL MESSAGE
+      [
+        envelopeScene,
+        letterScene,
+        heartScene,
+        roseScene
+      ].forEach(scene => scene.classList.remove("active"));
 
-        // Clear old falling petals
-        petals.innerHTML = "";
+      closingMessage.classList.add("show");
 
+      await wait(10);
 
-        /* -------------------------
-           SCENE 1: ENVELOPE
-        ------------------------- */
+      // Animation finished.
+      closingMessage.classList.remove("show");
 
-        show(envelopeScene);
+      startScreen.style.display = "flex";
 
-        await sleep(1800);
-
-
-        /* -------------------------
-           SCENE 2: OPEN ENVELOPE
-        ------------------------- */
-
-        envelope.classList.add("open");
-
-        await sleep(1700);
-
-
-        /* -------------------------
-           SCENE 3: LOVE LETTER
-        ------------------------- */
-
-        show(letterScene);
-
-        await sleep(500);
-
-
-        /* -------------------------
-           SCENE 4: TYPEWRITER
-        ------------------------- */
-
-        await typeLetter();
-
-        await sleep(1800);
-
-
-        /* -------------------------
-           SCENE 5: BURNING PAPER
-        ------------------------- */
-
-        paper.classList.add("burning");
-
-        await sleep(3500);
-
-
-        /* -------------------------
-           SCENE 6: GLOWING HEART
-        ------------------------- */
-
-        show(heartScene);
-
-        void heart.offsetWidth;
-
-        heart.classList.add("draw-heart");
-
-        await sleep(4200);
-
-
-        /* -------------------------
-           SCENE 7: BLOOMING ROSE
-        ------------------------- */
-
-        show(roseScene);
-
-        await sleep(400);
-
-        rose.classList.add("bloom");
-
-
-        /* -------------------------
-           SCENE 8: FALLING PETALS
-        ------------------------- */
-
-        petalInterval = startPetals();
-
-
-        /* -------------------------
-           SCENE 9: ROMANTIC MESSAGE
-        ------------------------- */
-
-        await sleep(4500);
-
-        closingMessage.classList.add("show-message");
-
-
-        /* -------------------------
-           SCENE 10: HOLD ROSE
-        ------------------------- */
-
-        await sleep(5000);
-
-        closingMessage.classList.remove("show-message");
-
-
-        /* -------------------------
-           SCENE 11: RETURN
-        ------------------------- */
-
-        await sleep(1000);
-
-        show(envelopeScene);
-
-        await sleep(2500);
+      finishAnimation();
 
     } catch (error) {
+      console.error("Animation or music error:", error);
 
-        console.error("Animation error:", error);
+      music.pause();
+      music.currentTime = 0;
 
-    } finally {
+      stopBackgroundEffects();
 
-        if (petalInterval !== null) {
+      [
+        envelopeScene,
+        letterScene,
+        heartScene,
+        roseScene
+      ].forEach(scene => scene.classList.remove("active"));
 
-            clearInterval(petalInterval);
+      closingMessage.classList.remove("show");
+      startScreen.style.display = "flex";
 
-        }
+      musicButton.disabled = false;
+      musicButton.textContent = "💗 Tap to Try Again 💗";
 
-        animationRunning = false;
-
+      animationStarted = false;
     }
+  }
 
-    // AUTOMATIC LOOP
-
-    playAnimation();
-
-}
-
-
-/* =========================================
-   9. INITIALIZE WEBSITE
-========================================= */
-
-function initializeValentine() {
-
-    createSparkles();
-
-    createFloatingParticles();
-
-    playAnimation();
-
-}
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeValentine,
-        { once: true }
-    );
-
-} else {
-
-    initializeValentine();
-
-}
-
-
-/* =========================================
-   END OF VALENTINE ANIMATION
-========================================= */
+  musicButton.addEventListener("click", startAnimation);
+});
