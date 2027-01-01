@@ -1,4 +1,8 @@
 
+/* =====================================
+   VALENTINE ANIMATION
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,94 +11,189 @@
 
 body {
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
+
     background:
-        radial-gradient(ellipse at center,
-        #310016 0%,
-        #18000d 48%,
-        #030003 100%);
+        radial-gradient(
+            ellipse at center,
+            #48001e 0%,
+            #1c0010 55%,
+            #030003 100%
+        );
+
     font-family: Georgia, serif;
 }
 
+/* =====================================
+   SCENE
+===================================== */
+
 .scene {
+    position: relative;
+
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
 }
 
 .scene-part {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
 }
 
 .hidden {
+    display: none !important;
+}
+
+.scene-caption,
+.heart-caption {
+    position: absolute;
+    bottom: 17%;
+
+    color: #ffc2d9;
+    font-size: 15px;
+    font-style: italic;
+
+    text-shadow: 0 0 12px #ff267e;
+    text-align: center;
+}
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+#musicButton {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 100;
+
+    padding: 13px 23px;
+
+    border: 1px solid #ff8ab5;
+    border-radius: 30px;
+
+    background: rgba(120, 0, 45, 0.85);
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 12px #ff267e,
+        0 0 25px rgba(255, 0, 100, .4);
+
+    cursor: pointer;
+
+    animation: buttonGlow 2s infinite alternate;
+}
+
+#musicButton:active {
+    transform: translateX(-50%) scale(.95);
+}
+
+#musicButton.playing {
     display: none;
 }
 
-/* BACKGROUND PARTICLES */
+@keyframes buttonGlow {
+    from {
+        box-shadow: 0 0 8px #ff267e;
+    }
+
+    to {
+        box-shadow:
+            0 0 20px #ff267e,
+            0 0 35px #ff0055;
+    }
+}
+
+/* =====================================
+   BACKGROUND PARTICLES
+===================================== */
 
 #particles,
 #petals {
     position: fixed;
     inset: 0;
+
     overflow: hidden;
     pointer-events: none;
+
     z-index: 10;
 }
 
 .sparkle {
     position: absolute;
-    background: #ff4c9b;
+
+    background: #ff72ae;
     border-radius: 50%;
-    box-shadow: 0 0 8px #ff1682,
-                0 0 15px #ff1682;
+
+    box-shadow:
+        0 0 8px #ff1682,
+        0 0 15px #ff1682;
+
     animation: sparkle 3s infinite ease-in-out;
 }
 
 @keyframes sparkle {
     0%, 100% {
-        opacity: 0.1;
+        opacity: .15;
         transform: scale(.4);
     }
+
     50% {
         opacity: 1;
         transform: scale(1.5);
     }
 }
 
-/* ENVELOPE */
+/* =====================================
+   ENVELOPE
+===================================== */
 
 .envelope {
     position: relative;
+
     width: min(75vw, 320px);
     height: min(48vw, 205px);
-    max-height: 205px;
+
     perspective: 800px;
+
     filter: drop-shadow(0 0 15px #ff1650);
 }
 
 .envelope-back {
     position: absolute;
     inset: 0;
+
     background: #20151b;
-    border: 1px solid #aaa;
+    border: 1px solid #b99ba7;
 }
 
 .letter-preview {
     position: absolute;
+
     width: 85%;
     height: 90%;
+
     left: 7.5%;
     bottom: 5%;
+
     background: #f2e5ca;
+
     transition: transform 1.5s ease;
 }
 
@@ -103,13 +202,11 @@ body {
 .envelope-bottom {
     position: absolute;
     inset: 0;
-    background: transparent;
 }
 
 .envelope-left {
     clip-path: polygon(0 0, 50% 50%, 0 100%);
     background: #30262a;
-    border-left: 1px solid #aaa;
 }
 
 .envelope-right {
@@ -120,16 +217,24 @@ body {
 .envelope-bottom {
     clip-path: polygon(0 100%, 50% 40%, 100% 100%);
     background: #49333b;
-    border-bottom: 1px solid #aaa;
 }
 
 .envelope-flap {
     position: absolute;
     inset: 0;
-    background: #e1d7c7;
+
+    background: linear-gradient(
+        135deg,
+        #f3e8d9,
+        #bda8a1
+    );
+
     clip-path: polygon(0 0, 100% 0, 50% 55%);
+
     transform-origin: top center;
+
     transition: transform 1s ease;
+
     z-index: 4;
 }
 
@@ -143,20 +248,34 @@ body {
 
 .wax-heart {
     position: absolute;
+
     z-index: 5;
+
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -30%);
+
     width: 45px;
     height: 45px;
-    background: radial-gradient(circle at 30% 25%,
-        #ff86a6, #b90042 55%, #50001c);
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ff86a6,
+        #b90042 55%,
+        #50001c
+    );
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     color: #ffb3c9;
     font-size: 26px;
+
     box-shadow: 0 0 15px #ff0055;
+
     transition: opacity .5s;
 }
 
@@ -164,97 +283,144 @@ body {
     opacity: 0;
 }
 
-/* LETTER */
+/* =====================================
+   LOVE LETTER
+===================================== */
 
 .paper {
     position: relative;
-    width: min(72vw, 300px);
-    height: min(105vw, 410px);
-    max-height: 410px;
-    background: linear-gradient(135deg,
-        #fff7e8, #e9d9bd);
-    padding: 35px 22px;
+
+    width: min(78vw, 310px);
+    height: min(110vw, 420px);
+
+    padding: 28px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #fff7e8,
+        #e9d9bd
+    );
+
     color: #78534c;
+
     box-shadow: 0 0 25px #000;
+
     overflow: hidden;
+}
+
+.paper-heading {
+    text-align: center;
+
+    font-family: cursive;
+    font-size: 19px;
+    font-weight: bold;
+
+    color: #a12a51;
+
+    margin-bottom: 20px;
 }
 
 #letterText {
     font-family: cursive;
     font-style: italic;
-    font-size: clamp(15px, 4vw, 21px);
-    line-height: 2;
+
+    font-size: clamp(14px, 4vw, 20px);
+
+    line-height: 1.9;
+
     white-space: pre-line;
+
     text-align: center;
 }
 
+/* =====================================
+   BURNING PAPER
+===================================== */
+
 .fire {
     position: absolute;
+
     bottom: -30px;
     left: -10%;
+
     width: 120%;
     height: 0;
+
     opacity: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
+
+    background: radial-gradient(
+        ellipse at 50% 100%,
         #fff6a0 0%,
         #ff8c00 20%,
         #ff2800 50%,
-        transparent 75%);
+        transparent 75%
+    );
+
     filter: blur(5px);
 }
 
-.burning .fire {
+.paper.burning .fire {
     height: 90px;
     opacity: 1;
+
     animation: fireMove .25s infinite alternate;
+}
+
+.paper.burning {
+    animation: burnPaper 3s .5s forwards;
 }
 
 @keyframes fireMove {
     from {
         transform: scaleY(.8) skewX(-4deg);
     }
+
     to {
         transform: scaleY(1.2) skewX(4deg);
     }
 }
 
-.burning.paper {
-    animation: burnPaper 3s forwards;
-    animation-delay: .5s;
-}
-
 @keyframes burnPaper {
     0% {
         clip-path: inset(0 0 0 0);
+        opacity: 1;
     }
+
     100% {
         clip-path: inset(100% 0 0 0);
         opacity: 0;
     }
 }
 
-/* HEART */
+/* =====================================
+   GLOWING HEART
+===================================== */
 
 .heart {
     width: min(75vw, 350px);
     overflow: visible;
+
     filter: drop-shadow(0 0 8px #ff1678);
 }
 
 .heart-path {
     fill: none;
+
     stroke: #ff267e;
     stroke-width: 2.5;
+
     stroke-dasharray: 600;
     stroke-dashoffset: 600;
+
     stroke-linecap: round;
+
     filter: url(#heartGlow);
 }
 
 .draw-heart .heart-path {
-    animation: drawHeart 3s ease forwards,
-               heartPulse 1.5s 3s infinite alternate;
+    animation:
+        drawHeart 3s ease forwards,
+        heartPulse 1.5s 3s infinite alternate;
 }
 
 @keyframes drawHeart {
@@ -270,28 +436,38 @@ body {
     }
 }
 
-/* ROSE */
+/* =====================================
+   BLOOMING ROSE
+===================================== */
 
 .rose {
     position: relative;
+
     width: 280px;
     height: 410px;
+
     display: flex;
     justify-content: center;
-    align-items: flex-start;
 }
 
 .flower {
     position: absolute;
+
     top: 35px;
     left: 50%;
+
     width: 180px;
     height: 160px;
+
     transform: translateX(-50%) scale(.12);
-    opacity: 0;
     transform-origin: center bottom;
-    transition: transform 4s cubic-bezier(.2,.8,.2,1),
-                opacity 1s;
+
+    opacity: 0;
+
+    transition:
+        transform 4s cubic-bezier(.2,.8,.2,1),
+        opacity 1s;
+
     z-index: 3;
 }
 
@@ -308,68 +484,146 @@ body {
 
 .petal-layer i {
     position: absolute;
+
     left: 50%;
     top: 50%;
+
     width: 65px;
     height: 85px;
+
     border-radius: 55% 55% 45% 45%;
-    background: radial-gradient(ellipse at 40% 25%,
+
+    background: radial-gradient(
+        ellipse at 40% 25%,
         #ff7caa 0%,
         #ed0054 40%,
-        #93002e 100%);
-    box-shadow: inset -7px -8px 12px #66001f,
-                inset 5px 4px 8px #ff8ab0;
+        #93002e 100%
+    );
+
+    box-shadow:
+        inset -7px -8px 12px #66001f,
+        inset 5px 4px 8px #ff8ab0;
+
     transform-origin: bottom center;
 }
 
-.outer i:nth-child(1) { transform: translate(-50%, -95%) rotate(0deg); }
-.outer i:nth-child(2) { transform: translate(-50%, -95%) rotate(45deg); }
-.outer i:nth-child(3) { transform: translate(-50%, -95%) rotate(90deg); }
-.outer i:nth-child(4) { transform: translate(-50%, -95%) rotate(135deg); }
-.outer i:nth-child(5) { transform: translate(-50%, -95%) rotate(180deg); }
-.outer i:nth-child(6) { transform: translate(-50%, -95%) rotate(225deg); }
-.outer i:nth-child(7) { transform: translate(-50%, -95%) rotate(270deg); }
-.outer i:nth-child(8) { transform: translate(-50%, -95%) rotate(315deg); }
+.outer i:nth-child(1) {
+    transform: translate(-50%, -95%) rotate(0deg);
+}
+
+.outer i:nth-child(2) {
+    transform: translate(-50%, -95%) rotate(45deg);
+}
+
+.outer i:nth-child(3) {
+    transform: translate(-50%, -95%) rotate(90deg);
+}
+
+.outer i:nth-child(4) {
+    transform: translate(-50%, -95%) rotate(135deg);
+}
+
+.outer i:nth-child(5) {
+    transform: translate(-50%, -95%) rotate(180deg);
+}
+
+.outer i:nth-child(6) {
+    transform: translate(-50%, -95%) rotate(225deg);
+}
+
+.outer i:nth-child(7) {
+    transform: translate(-50%, -95%) rotate(270deg);
+}
+
+.outer i:nth-child(8) {
+    transform: translate(-50%, -95%) rotate(315deg);
+}
 
 .middle {
     transform: scale(.72);
 }
 
-.middle i:nth-child(1) { transform: translate(-50%, -95%) rotate(0deg); }
-.middle i:nth-child(2) { transform: translate(-50%, -95%) rotate(60deg); }
-.middle i:nth-child(3) { transform: translate(-50%, -95%) rotate(120deg); }
-.middle i:nth-child(4) { transform: translate(-50%, -95%) rotate(180deg); }
-.middle i:nth-child(5) { transform: translate(-50%, -95%) rotate(240deg); }
-.middle i:nth-child(6) { transform: translate(-50%, -95%) rotate(300deg); }
+.middle i:nth-child(1) {
+    transform: translate(-50%, -95%) rotate(0deg);
+}
+
+.middle i:nth-child(2) {
+    transform: translate(-50%, -95%) rotate(60deg);
+}
+
+.middle i:nth-child(3) {
+    transform: translate(-50%, -95%) rotate(120deg);
+}
+
+.middle i:nth-child(4) {
+    transform: translate(-50%, -95%) rotate(180deg);
+}
+
+.middle i:nth-child(5) {
+    transform: translate(-50%, -95%) rotate(240deg);
+}
+
+.middle i:nth-child(6) {
+    transform: translate(-50%, -95%) rotate(300deg);
+}
 
 .inner {
     transform: scale(.4);
 }
 
-.inner i:nth-child(1) { transform: translate(-50%, -95%) rotate(0deg); }
-.inner i:nth-child(2) { transform: translate(-50%, -95%) rotate(90deg); }
-.inner i:nth-child(3) { transform: translate(-50%, -95%) rotate(180deg); }
-.inner i:nth-child(4) { transform: translate(-50%, -95%) rotate(270deg); }
+.inner i:nth-child(1) {
+    transform: translate(-50%, -95%) rotate(0deg);
+}
+
+.inner i:nth-child(2) {
+    transform: translate(-50%, -95%) rotate(90deg);
+}
+
+.inner i:nth-child(3) {
+    transform: translate(-50%, -95%) rotate(180deg);
+}
+
+.inner i:nth-child(4) {
+    transform: translate(-50%, -95%) rotate(270deg);
+}
 
 .rose-center {
     position: absolute;
+
     top: 42%;
     left: 42%;
+
     width: 30px;
     height: 30px;
+
     border-radius: 50%;
-    background: radial-gradient(circle, #ff9abb, #b80045);
+
+    background: radial-gradient(
+        circle,
+        #ff9abb,
+        #b80045
+    );
 }
 
 .stem {
     position: absolute;
+
     top: 165px;
+
     width: 5px;
     height: 0;
-    background: linear-gradient(90deg, #12391c, #419344);
+
+    background: linear-gradient(
+        90deg,
+        #12391c,
+        #419344
+    );
+
     border-radius: 100%;
+
     transform: rotate(3deg);
     transform-origin: top;
+
     transition: height 3s ease 1s;
 }
 
@@ -379,11 +633,20 @@ body {
 
 .leaf {
     position: absolute;
+
     width: 85px;
     height: 35px;
-    background: linear-gradient(135deg, #6bb54d, #064a25);
+
+    background: linear-gradient(
+        135deg,
+        #6bb54d,
+        #064a25
+    );
+
     border-radius: 100% 0 100% 0;
+
     opacity: 0;
+
     transition: opacity 2s 2s;
 }
 
@@ -409,16 +672,26 @@ body {
     transform: rotate(15deg) scale(.7);
 }
 
-/* FALLING PETALS */
+/* =====================================
+   FALLING PETALS
+===================================== */
 
 .falling-petal {
     position: absolute;
+
     top: -30px;
+
     width: 12px;
     height: 20px;
-    background: linear-gradient(135deg,
-        #ff7eac, #d00050);
+
+    background: linear-gradient(
+        135deg,
+        #ff7eac,
+        #d00050
+    );
+
     border-radius: 100% 0 100% 0;
+
     animation: fall linear forwards;
 }
 
@@ -427,25 +700,71 @@ body {
         transform: translateY(-20px) rotate(0deg);
         opacity: 1;
     }
+
     100% {
         transform: translateY(110vh) rotate(720deg);
         opacity: 0;
     }
 }
 
-/* CLOSING TEXT */
+/* =====================================
+   CLOSING MESSAGE
+===================================== */
 
 .closing-message {
-    position: absolute;
+    position: fixed;
+
     bottom: 8%;
+    left: 0;
+
+    width: 100%;
+
     color: #e7a0bd;
-    font-size: 14px;
+
+    font-size: 15px;
     font-style: italic;
+
+    text-align: center;
+
     opacity: 0;
+
     transition: opacity 2s;
+
     text-shadow: 0 0 10px #ff247c;
+
+    z-index: 20;
 }
 
 .show-message {
     opacity: 1;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-height: 600px) {
+
+    .paper {
+        height: 65vh;
+        padding: 15px;
+    }
+
+    .paper-heading {
+        margin-bottom: 10px;
+    }
+
+    #letterText {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .rose {
+        transform: scale(.8);
+    }
+
+    .scene-caption,
+    .heart-caption {
+        bottom: 10%;
+    }
 }
