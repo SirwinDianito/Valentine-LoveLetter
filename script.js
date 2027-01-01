@@ -1,7 +1,7 @@
 
 /* =========================================
    VALENTINE ANIMATION
-   WITH BACKGROUND MUSIC
+   MUSIC + COMPLETE ANIMATION SYSTEM
 ========================================= */
 
 
@@ -9,50 +9,74 @@
    1. BACKGROUND MUSIC
 ========================================= */
 
-const music = new Audio("./Valentine-Music.mp3");
+const music = document.getElementById("valentineMusic");
+const musicButton = document.getElementById("musicButton");
 
 music.loop = true;
 music.volume = 0.7;
-music.preload = "auto";
 
-let musicStarted = false;
+let musicPlaying = false;
 
 async function startMusic() {
-
-    if (musicStarted || !music.paused) return;
 
     try {
 
         await music.play();
 
-        musicStarted = true;
+        musicPlaying = true;
 
-        console.log("Valentine music started!");
+        musicButton.classList.add("playing");
+
+        console.log("Valentine music is playing!");
 
     } catch (error) {
 
+        musicPlaying = false;
+
         console.log(
-            "Autoplay blocked. Waiting for user interaction.",
+            "Music playback blocked or unavailable:",
             error
         );
 
     }
+
 }
 
-// Attempt autoplay when website loads
-window.addEventListener("load", startMusic);
+// Attempt autoplay
+window.addEventListener("load", () => {
+    startMusic();
+});
 
-// Start music after visitor interaction
-document.addEventListener("pointerdown", startMusic);
+// Visitor manually starts music
+musicButton.addEventListener("click", () => {
+    startMusic();
+});
 
-document.addEventListener("keydown", startMusic);
+// Update music status
+music.addEventListener("play", () => {
 
-// Detect missing or inaccessible music
+    musicPlaying = true;
+
+    musicButton.classList.add("playing");
+
+});
+
+music.addEventListener("pause", () => {
+
+    musicPlaying = false;
+
+    musicButton.classList.remove("playing");
+
+});
+
+// Detect missing music file
 music.addEventListener("error", () => {
 
     console.error(
-        "Music file not found. Check Valentine-Music.mp3"
+        "ERROR: Valentine-Music.mp3 could not be loaded."
     );
+
+    musicButton.textContent = "Music file not found";
 
 });
 
@@ -62,37 +86,29 @@ music.addEventListener("error", () => {
 ========================================= */
 
 const envelopeScene = document.getElementById("envelopeScene");
-
 const letterScene = document.getElementById("letterScene");
-
 const heartScene = document.getElementById("heartScene");
-
 const roseScene = document.getElementById("roseScene");
 
 const envelope = document.querySelector(".envelope");
-
 const paper = document.querySelector(".paper");
-
 const letterText = document.getElementById("letterText");
-
 const heart = document.querySelector(".heart");
-
 const rose = document.querySelector(".rose");
 
 const closingMessage = document.getElementById("closingMessage");
 
 const particles = document.getElementById("particles");
-
 const petals = document.getElementById("petals");
 
 
 /* =========================================
-   3. HELPER FUNCTIONS
+   3. HELPER FUNCTION
 ========================================= */
 
-const sleep = ms =>
-    new Promise(resolve => setTimeout(resolve, ms));
-
+const sleep = ms => {
+    return new Promise(resolve => setTimeout(resolve, ms));
+};
 
 function show(scene) {
 
@@ -132,7 +148,6 @@ function createSparkles() {
         const size = Math.random() * 3 + 1;
 
         spark.style.width = size + "px";
-
         spark.style.height = size + "px";
 
         spark.style.animationDelay =
@@ -168,7 +183,6 @@ function createFloatingParticles() {
         const size = Math.random() * 4 + 1;
 
         spark.style.width = size + "px";
-
         spark.style.height = size + "px";
 
         spark.animate(
@@ -194,9 +208,7 @@ function createFloatingParticles() {
 
             {
                 duration: 4000 + Math.random() * 5000,
-
                 iterations: Infinity,
-
                 delay: Math.random() * 3000
             }
 
@@ -294,7 +306,7 @@ async function playAnimation() {
 
     try {
 
-        // RESET ALL ANIMATIONS
+        // RESET ANIMATION
 
         envelope.classList.remove("open");
 
@@ -307,6 +319,9 @@ async function playAnimation() {
         closingMessage.classList.remove("show-message");
 
         letterText.textContent = "";
+
+        // Clear old falling petals
+        petals.innerHTML = "";
 
 
         /* -------------------------
@@ -328,7 +343,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           SCENE 3: LETTER
+           SCENE 3: LOVE LETTER
         ------------------------- */
 
         show(letterScene);
@@ -337,7 +352,7 @@ async function playAnimation() {
 
 
         /* -------------------------
-           SCENE 4: TYPING
+           SCENE 4: TYPEWRITER
         ------------------------- */
 
         await typeLetter();
@@ -359,8 +374,6 @@ async function playAnimation() {
         ------------------------- */
 
         show(heartScene);
-
-        heart.classList.remove("draw-heart");
 
         void heart.offsetWidth;
 
@@ -431,7 +444,7 @@ async function playAnimation() {
 
     }
 
-    // AUTOMATIC ANIMATION LOOP
+    // AUTOMATIC LOOP
 
     playAnimation();
 
@@ -439,7 +452,7 @@ async function playAnimation() {
 
 
 /* =========================================
-   9. INITIALIZE
+   9. INITIALIZE WEBSITE
 ========================================= */
 
 function initializeValentine() {
@@ -452,7 +465,6 @@ function initializeValentine() {
 
 }
 
-// Initialize after HTML loads
 if (document.readyState === "loading") {
 
     document.addEventListener(
@@ -466,3 +478,8 @@ if (document.readyState === "loading") {
     initializeValentine();
 
 }
+
+
+/* =========================================
+   END OF VALENTINE ANIMATION
+========================================= */
