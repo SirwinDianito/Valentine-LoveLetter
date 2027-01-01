@@ -2,162 +2,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#16000d">
-
-    <title>My Valentine Surprise ❤️</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make My Heart Bloom ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- BACKGROUND EFFECTS -->
-    <div id="particles"></div>
-    <div id="petals"></div>
+  <div class="background-glow"></div>
 
-    <!-- BACKGROUND MUSIC -->
-    <audio id="valentineMusic"
-           src="./Valentine-Music.mp3"
-           preload="auto"
-           loop>
-    </audio>
+  <!-- START BUTTON -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-content">
+      <div class="start-heart">❤️</div>
+      <h1>A Little Surprise for You</h1>
+      <p>Because you make my heart bloom...</p>
 
-    <!-- MUSIC START BUTTON -->
-    <button id="musicButton" type="button">
-        ❤️ Tap to Start Music
-    </button>
+      <button id="musicButton">
+        💗 Make My Heart Bloom 💗
+      </button>
 
-    <div class="scene">
+      <span class="start-note">Tap to begin our little love story</span>
+    </div>
+  </div>
 
-        <!-- ENVELOPE -->
-        <section id="envelopeScene" class="scene-part">
+  <!-- BACKGROUND PARTICLES -->
+  <div id="particles"></div>
+  <div id="petals"></div>
 
-            <div class="envelope">
+  <!-- SCENE 1: ENVELOPE -->
+  <section class="scene" id="envelopeScene">
+    <div class="scene-content">
+      <h2 class="scene-heading">A Special Letter For You</h2>
 
-                <div class="envelope-back"></div>
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-inside">
+          <span>With Love ❤️</span>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">♥</div>
+      </div>
 
-                <div class="letter-preview"></div>
+      <p class="scene-caption">Something special is waiting inside...</p>
+    </div>
+  </section>
 
-                <div class="envelope-left"></div>
+  <!-- SCENE 2: LOVE LETTER -->
+  <section class="scene" id="letterScene">
+    <div class="scene-content">
+      <div class="letter-paper">
+        <div class="letter-decoration">💌</div>
 
-                <div class="envelope-right"></div>
+        <h2>To Someone Special...</h2>
 
-                <div class="envelope-bottom"></div>
-
-                <div class="envelope-flap"></div>
-
-                <div class="wax-heart">♥</div>
-
-            </div>
-
-            <p class="scene-caption">
-                A special message for you...
-            </p>
-
-        </section>
-
-
-        <!-- LOVE LETTER -->
-        <section id="letterScene" class="scene-part hidden">
-
-            <div class="paper">
-
-                <div class="paper-heading">
-                    My Dearest Love ❤️
-                </div>
-
-                <div id="letterText"></div>
-
-                <div class="fire"></div>
-
-            </div>
-
-        </section>
-
-
-        <!-- GLOWING HEART -->
-        <section id="heartScene" class="scene-part hidden">
-
-            <svg class="heart" viewBox="0 0 200 180">
-
-                <defs>
-                    <filter id="heartGlow">
-                        <feGaussianBlur
-                            stdDeviation="3"
-                            result="blur"/>
-
-                        <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                    </filter>
-                </defs>
-
-                <path class="heart-path"
-                    d="M100 165
-                    C80 145 12 100 12 53
-                    C12 5 72 -5 100 42
-                    C128 -5 188 5 188 53
-                    C188 100 120 145 100 165Z"/>
-
-            </svg>
-
-            <p class="heart-caption">
-                You are always in my heart ❤️
-            </p>
-
-        </section>
-
-
-        <!-- BLOOMING ROSE -->
-        <section id="roseScene" class="scene-part hidden">
-
-            <div class="rose">
-
-                <div class="flower">
-
-                    <div class="petal-layer outer">
-                        <i></i><i></i><i></i><i></i>
-                        <i></i><i></i><i></i><i></i>
-                    </div>
-
-                    <div class="petal-layer middle">
-                        <i></i><i></i><i></i>
-                        <i></i><i></i><i></i>
-                    </div>
-
-                    <div class="petal-layer inner">
-                        <i></i><i></i><i></i><i></i>
-                    </div>
-
-                    <div class="rose-center"></div>
-
-                </div>
-
-                <div class="stem"></div>
-
-                <div class="leaf leaf-left"></div>
-
-                <div class="leaf leaf-right"></div>
-
-                <div class="leaf leaf-bottom"></div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CLOSING MESSAGE -->
-        <p class="closing-message" id="closingMessage">
-            And I will love you forever. ❤️
+        <p id="letterText"
+           data-message="If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Then you would know how special you are to me. You make ordinary moments feel magical, and every little smile of yours makes my world brighter. No matter how many stars shine in the sky, none could ever shine as beautifully as you. ❤️">
         </p>
 
+        <div class="letter-signature">Forever with love, ❤️</div>
+      </div>
     </div>
+  </section>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js" defer></script>
+  <!-- SCENE 3: HEART -->
+  <section class="scene" id="heartScene">
+    <div class="scene-content">
+      <h2 class="scene-heading">You Have My Heart...</h2>
+
+      <div class="heart-container">
+        <div class="big-heart">♥</div>
+        <div class="heart-glow"></div>
+      </div>
+
+      <p class="scene-caption">
+        And it beats a little faster because of you. 💗
+      </p>
+    </div>
+  </section>
+
+  <!-- SCENE 4: ROSE -->
+  <section class="scene" id="roseScene">
+    <div class="scene-content">
+      <h2 class="scene-heading">A Rose Just For You</h2>
+
+      <div class="rose-container">
+        <div class="rose">
+          <div class="rose-flower">
+            <span class="petal petal1"></span>
+            <span class="petal petal2"></span>
+            <span class="petal petal3"></span>
+            <span class="petal petal4"></span>
+            <span class="petal petal5"></span>
+            <span class="petal petal6"></span>
+            <span class="petal petal7"></span>
+            <span class="petal petal8"></span>
+            <span class="rose-center"></span>
+          </div>
+
+          <div class="rose-stem"></div>
+          <div class="rose-leaf leaf-left"></div>
+          <div class="rose-leaf leaf-right"></div>
+        </div>
+      </div>
+
+      <p class="scene-caption">
+        Just like this rose, my love for you keeps growing. 🌹
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL MESSAGE -->
+  <div class="final-message" id="closingMessage">
+    <div class="final-heart">❤️</div>
+    <h1>You Are My Favorite Person</h1>
+    <p>
+      If I had to choose all over again,<br>
+      I would still choose you. Every single time.
+    </p>
+    <h2>Happy Valentine's Day! 💕</h2>
+    <span>With all my love, always. 🌹</span>
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio
+    id="valentineMusic"
+    src="./Valentine-Music.mp3"
+    preload="auto">
+  </audio>
 
 </body>
 </html>
