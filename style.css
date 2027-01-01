@@ -17,11 +17,7 @@ body {
   overflow: hidden;
   font-family: Georgia, "Times New Roman", serif;
   color: white;
-  background: radial-gradient(
-    circle at center,
-    #42152d,
-    #160714 75%
-  );
+  background: radial-gradient(circle at center, #42152d, #160714 75%);
 }
 
 /* BACKGROUND */
@@ -156,7 +152,9 @@ body {
   line-height: 1.5;
 }
 
-/* ENVELOPE SCENE */
+/* ==================================
+   ENVELOPE SCENE
+================================== */
 
 #envelopeScene {
   padding: 20px 16px;
@@ -173,6 +171,8 @@ body {
   z-index: 10;
 }
 
+/* ENVELOPE */
+
 .envelope {
   position: relative;
   width: min(260px, 72vw);
@@ -181,8 +181,11 @@ body {
   margin: 0 auto;
   flex-shrink: 0;
   perspective: 900px;
+  isolation: isolate;
   filter: drop-shadow(0 12px 25px #ff4b8866);
 }
+
+/* Envelope back */
 
 .envelope-back {
   position: absolute;
@@ -192,6 +195,8 @@ body {
   border-radius: 3px;
 }
 
+/* Letter starts behind the front pocket */
+
 .letter-inside {
   position: absolute;
   z-index: 2;
@@ -199,22 +204,42 @@ body {
   height: 90%;
   left: 5%;
   top: 5%;
+
   background: #fff1f4;
   color: #b52b58;
+
   display: flex;
   align-items: flex-start;
   justify-content: center;
+
   padding-top: 22px;
   font-size: 18px;
   border-radius: 2px;
-  animation: letterRise 2s 1s forwards;
+
+  transform: translateY(0);
 }
+
+/* Start letter movement */
+
+.envelope.letter-rising .letter-inside {
+  animation: letterRise 2.5s ease-in-out forwards;
+}
+
+/* Bring letter in front after it starts rising */
+
+.envelope.letter-front .letter-inside {
+  z-index: 7;
+}
+
+/* Front pocket */
 
 .envelope-front {
   position: absolute;
   inset: 0;
   z-index: 4;
+
   background: #e33e73;
+
   clip-path: polygon(
     0 0,
     50% 58%,
@@ -224,20 +249,29 @@ body {
   );
 }
 
+/* Opening flap */
+
 .envelope-flap {
   position: absolute;
   inset: 0;
   z-index: 5;
+
   background: #ff8eae;
+
   clip-path: polygon(
     0 0,
     100% 0,
     50% 65%
   );
+
   transform-origin: top center;
   transform-style: preserve-3d;
-  animation: openFlap 2s 0.7s forwards;
+  backface-visibility: visible;
+
+  animation: openFlap 2s 0.7s ease-in-out forwards;
 }
+
+/* Envelope heart */
 
 .envelope-heart {
   position: absolute;
@@ -250,6 +284,30 @@ body {
   pointer-events: none;
 }
 
+/* Letter moves upward */
+
+@keyframes letterRise {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-135px);
+  }
+}
+
+/* Flap opens */
+
+@keyframes openFlap {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  100% {
+    transform: rotateX(180deg);
+  }
+}
+
 #envelopeScene .scene-caption {
   width: 100%;
   margin-top: 38px;
@@ -257,7 +315,9 @@ body {
   z-index: 10;
 }
 
-/* LOVE LETTER */
+/* ==================================
+   LOVE LETTER SCENE
+================================== */
 
 .letter-paper {
   width: 100%;
@@ -300,7 +360,9 @@ body {
   font-style: italic;
 }
 
-/* HEART SCENE */
+/* ==================================
+   HEART SCENE
+================================== */
 
 .heart-container {
   position: relative;
@@ -316,10 +378,12 @@ body {
   font-size: 170px;
   color: #ff2d68;
   line-height: 1;
+
   text-shadow:
     0 0 15px #ff2d68,
     0 0 35px #ff2d68,
     0 0 70px #ff2d68;
+
   animation: heartbeat 1.2s infinite;
   z-index: 2;
 }
@@ -334,7 +398,9 @@ body {
   animation: glowPulse 2s infinite alternate;
 }
 
-/* ROSE SCENE */
+/* ==================================
+   ROSE SCENE
+================================== */
 
 .rose-container {
   height: 280px;
@@ -421,7 +487,9 @@ body {
   transform: scaleX(-1) rotate(25deg);
 }
 
-/* FLOATING EFFECTS */
+/* ==================================
+   FLOATING PARTICLES
+================================== */
 
 .particle {
   position: absolute;
@@ -437,18 +505,23 @@ body {
   animation: fallDown linear forwards;
 }
 
-/* FINAL MESSAGE */
+/* ==================================
+   FINAL MESSAGE
+================================== */
 
 .final-message {
   position: fixed;
   inset: 0;
   z-index: 20;
+
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
   text-align: center;
   padding: 25px;
+
   background: radial-gradient(circle, #57203b, #170817 80%);
 }
 
@@ -487,22 +560,16 @@ body {
   font-style: italic;
 }
 
-/* ANIMATIONS */
+/* ==================================
+   KEYFRAME ANIMATIONS
+================================== */
 
 @keyframes sceneFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes openFlap {
-  to {
-    transform: rotateX(180deg);
+  from {
+    opacity: 0;
   }
-}
-
-@keyframes letterRise {
   to {
-    transform: translateY(-110px);
+    opacity: 1;
   }
 }
 
@@ -518,10 +585,18 @@ body {
 }
 
 @keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.15); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.12); }
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
 }
 
 @keyframes glowPulse {
@@ -556,8 +631,12 @@ body {
 }
 
 @keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 @keyframes floatUp {
@@ -574,9 +653,12 @@ body {
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
 
 @media (max-width: 480px) {
+
   .scene {
     padding: 20px 14px;
   }
@@ -611,7 +693,10 @@ body {
   }
 }
 
+/* SHORT MOBILE SCREENS */
+
 @media (max-height: 700px) {
+
   #envelopeScene .scene-heading {
     margin-bottom: 20px;
   }
