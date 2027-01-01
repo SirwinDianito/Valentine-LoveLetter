@@ -4,74 +4,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Letter of Love</title>
+    <meta name="theme-color" content="#16000d">
+
+    <title>My Valentine Surprise ❤️</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- BACKGROUND EFFECTS -->
     <div id="particles"></div>
     <div id="petals"></div>
 
-    <main class="scene">
+    <!-- BACKGROUND MUSIC -->
+    <audio id="valentineMusic"
+           src="./Valentine-Music.mp3"
+           preload="auto"
+           loop>
+    </audio>
+
+    <!-- MUSIC START BUTTON -->
+    <button id="musicButton" type="button">
+        ❤️ Tap to Start Music
+    </button>
+
+    <div class="scene">
 
         <!-- ENVELOPE -->
         <section id="envelopeScene" class="scene-part">
+
             <div class="envelope">
+
                 <div class="envelope-back"></div>
+
                 <div class="letter-preview"></div>
+
                 <div class="envelope-left"></div>
+
                 <div class="envelope-right"></div>
+
                 <div class="envelope-bottom"></div>
 
                 <div class="envelope-flap"></div>
 
                 <div class="wax-heart">♥</div>
+
             </div>
+
+            <p class="scene-caption">
+                A special message for you...
+            </p>
+
         </section>
+
 
         <!-- LOVE LETTER -->
         <section id="letterScene" class="scene-part hidden">
+
             <div class="paper">
+
+                <div class="paper-heading">
+                    My Dearest Love ❤️
+                </div>
+
                 <div id="letterText"></div>
+
                 <div class="fire"></div>
+
             </div>
+
         </section>
 
-        <!-- HEART -->
+
+        <!-- GLOWING HEART -->
         <section id="heartScene" class="scene-part hidden">
+
             <svg class="heart" viewBox="0 0 200 180">
+
                 <defs>
                     <filter id="heartGlow">
-                        <feGaussianBlur stdDeviation="3"
+                        <feGaussianBlur
+                            stdDeviation="3"
                             result="blur"/>
+
                         <feMerge>
                             <feMergeNode in="blur"/>
                             <feMergeNode in="SourceGraphic"/>
                         </feMerge>
                     </filter>
                 </defs>
+
                 <path class="heart-path"
                     d="M100 165
                     C80 145 12 100 12 53
                     C12 5 72 -5 100 42
                     C128 -5 188 5 188 53
                     C188 100 120 145 100 165Z"/>
+
             </svg>
+
+            <p class="heart-caption">
+                You are always in my heart ❤️
+            </p>
+
         </section>
 
-        <!-- ROSE -->
+
+        <!-- BLOOMING ROSE -->
         <section id="roseScene" class="scene-part hidden">
+
             <div class="rose">
 
                 <div class="flower">
+
                     <div class="petal-layer outer">
                         <i></i><i></i><i></i><i></i>
                         <i></i><i></i><i></i><i></i>
                     </div>
 
                     <div class="petal-layer middle">
-                        <i></i><i></i><i></i><i></i>
-                        <i></i><i></i>
+                        <i></i><i></i><i></i>
+                        <i></i><i></i><i></i>
                     </div>
 
                     <div class="petal-layer inner">
@@ -79,22 +133,31 @@
                     </div>
 
                     <div class="rose-center"></div>
+
                 </div>
 
                 <div class="stem"></div>
+
                 <div class="leaf leaf-left"></div>
+
                 <div class="leaf leaf-right"></div>
+
                 <div class="leaf leaf-bottom"></div>
 
             </div>
+
         </section>
 
+
+        <!-- CLOSING MESSAGE -->
         <p class="closing-message" id="closingMessage">
-            And I will love you forever.
+            And I will love you forever. ❤️
         </p>
 
-    </main>
+    </div>
 
-    <script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+
 </body>
 </html>
